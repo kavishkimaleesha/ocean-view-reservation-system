@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | Ocean View Resort</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/images/oceanlogo.png" alt="Ocean View Resort Logo" class="logo">
+      <div class="brand-title">
+        <strong>Ocean View</strong>
+        <span>Resort • Galle District</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="index.html#experiences">Experiences</a>
+      <a href="explore_galle.html">Explore Galle</a>
+      <a href="location.html">Location</a>
+      <a href="login.html">Log In</a>
+      <a class="active" href="signup.html">Create Account</a>
+      <a class="help" href="#">API Help</a>
+    </nav>
+
+    <a class="btn primary nav-cta" href="login.html">Book Now</a>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="kicker">NEW GUEST</div>
+    <h2 style="margin:0">Create your account</h2>
+    <p class="hint">Register once to manage reservations securely.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="panel" style="max-width:860px;margin:0 auto">
+      <div class="panel-header">
+        <h3>Create Account</h3>
+        <p class="hint">Fill in the details below to register.</p>
+      </div>
+
+      <div class="form">
+        <!-- UI only (no backend register endpoint yet) -->
+        <form id="signupForm">
+          <div class="grid-2">
+            <div class="field">
+              <label>Username</label>
+              <input name="username" required autocomplete="username" placeholder="e.g. kavishki">
+            </div>
+
+            <div class="field">
+              <label>Email</label>
+              <input type="email" name="email" required autocomplete="email" placeholder="e.g. kavishki@gmail.com">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Password</label>
+              <input type="password" id="pw" name="password" required minlength="6" placeholder="Minimum 6 characters">
+            </div>
+
+            <div class="field">
+              <label>Confirm Password</label>
+              <input type="password" id="cpw" name="confirmPassword" required minlength="6" placeholder="Re-enter password">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:14px">
+            <label class="checkline">
+              <input type="checkbox" id="agree" required>
+              <span>I agree to the <a href="#" class="link">Terms & Privacy Policy</a>.</span>
+            </label>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn primary" type="submit">Create Account</button>
+            <a class="btn" href="login.html">Back to Log In</a>
+          </div>
+        </form>
+
+        <div id="out" style="margin-top:16px" class="result-box info">
+          <strong>Note:</strong> If your backend doesn’t have a “register” API yet,
+          you can keep this as the registration UI and store new users later,
+          or submit a “request access” form to staff.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center">
+    <div>
+      <div>Ocean View Resort • Guest Registration</div>
+      <div class="hint">Luxury Redefined by the Sea</div>
+    </div>
+    <div>
+      <a href="staff_login.html" class="link hint">Staff Portal</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+  const form = qs('#signupForm');
+  const out = qs('#out');
+  const pw = qs('#pw');
+  const cpw = qs('#cpw');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (pw.value !== cpw.value) {
+      out.className = 'result-box error';
+      out.innerHTML = '<strong>Password mismatch.</strong><br>Please make sure both passwords match.';
+      return;
+    }
+
+    out.className = 'result-box success';
+    out.innerHTML = '✓ Account form validated. (Connect this to a register API if required.)';
+  });
+</script>
+
+</body>
+</html>

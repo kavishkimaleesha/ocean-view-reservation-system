@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff | Billing</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-light">
+<header class="admin-nav">
+  <div class="nav-inner">
+    <div class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="search_reservation.html">Reservations</a>
+      <a href="billing.html" class="active">Billing</a>
+      <a href="reservations_report.html">Reservations Report</a>
+      <a href="help.html">Help</a>
+    </div>
+    <div class="right">
+      <div class="admin-pill" id="whoPill">Hi, ...</div>
+      <button class="btn primary" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="admin-wrap">
+  <div class="admin-top">
+    <div class="admin-title">
+      <h1>Billing</h1>
+      <div class="hint">Enter reservation number to generate a beautiful invoice and print it.</div>
+    </div>
+  </div>
+
+  <div class="admin-back">
+    <a class="btn" href="dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-form">
+      <input id="resNo" placeholder="Reservation No (e.g., OVR-123456)">
+      <button class="btn primary" id="billBtn">Generate Invoice</button>
+    </div>
+
+    <div id="out" style="margin-top:14px;"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // ✅ STAFF guard (uses currentUser)
+  function requireStaff() {
+    let u = null;
+    try { u = JSON.parse(localStorage.getItem("currentUser") || "null"); } catch(_){}
+    if (!u || (u.role || "").toUpperCase() !== "STAFF") {
+      window.location.href = "staff_login.html";
+      return null;
+    }
+    document.getElementById("whoPill").textContent = `Hi, ${u.username} (STAFF)`;
+    return u;
+  }
+  function logoutStaff(){
+    localStorage.removeItem("currentUser");
+    window.location.href = "staff_login.html";
+  }
+
+  requireStaff();
+  document.getElementById("logoutBtn").addEventListener("click", logoutStaff);
+
+  const out = document.getElementById("out");
+
+  document.getElementById("billBtn").addEventListener("click", async () => {
+    const resNo = (document.getElementById("resNo").value || "").trim();
+    // Uses your invoice engine inside app.js
+    await window.renderInvoice(resNo, out);
+  });
+</script>
+
+</body>
+</html>

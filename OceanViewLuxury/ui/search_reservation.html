@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff | Reservations</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-light">
+
+<header class="admin-nav">
+  <div class="nav-inner">
+    <div class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="search_reservation.html" class="active">Reservations</a>
+      <a href="billing.html">Billing</a>
+      <a href="reservations_report.html">Reservations Report</a>
+      <a href="help.html">Help</a>
+    </div>
+    <div class="right">
+      <div class="admin-pill" id="whoPill">Hi, ...</div>
+      <button class="btn primary" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="admin-wrap">
+  <div class="admin-top">
+    <div class="admin-title">
+      <h1>Reservations</h1>
+      <div class="hint">Search and view reservation details.</div>
+    </div>
+  </div>
+
+  <div class="admin-back">
+    <a class="btn" href="dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <div class="admin-card">
+    <div class="admin-form">
+      <input id="resNo" placeholder="Reservation No (e.g., OVR-123456)">
+      <button class="btn primary" id="searchBtn">Search</button>
+    </div>
+
+    <div id="out" class="admin-note" style="display:none; margin-top:12px;"></div>
+  </div>
+</div>
+
+<script>
+  const API = "http://localhost:8080";
+
+  // ✅ FIX: Use currentUser (single auth)
+  function requireStaff() {
+    let u = null;
+    try { u = JSON.parse(localStorage.getItem("currentUser") || "null"); } catch (_) {}
+    if (!u || (u.role || "").toUpperCase() !== "STAFF") {
+      window.location.href = "staff_login.html";
+      return null;
+    }
+    document.getElementById("whoPill").textContent = `Hi, ${u.username} (STAFF)`;
+    return u;
+  }
+
+  function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "staff_login.html";
+  }
+
+  requireStaff();
+  document.getElementById("logoutBtn").addEventListener("click", logout);
+
+  document.getElementById("searchBtn").addEventListener("click", async () => {
+    const resNo = (document.getElementById("resNo").value || "").trim();
+    const out = document.getElementById("out");
+    out.style.display = "block";
+
+    if (!resNo) {
+      out.className = "admin-note admin-error";
+      out.textContent = "Please enter a reservation number.";
+      return;
+    }
+
+    out.className = "admin-note";
+    out.textContent = "Searching...";
+
+    try {
+      const res = await fetch(`${API}/reservations/${encodeURIComponent(resNo)}`);
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        out.className = "admin-note admin-error";
+        out.textContent = data.error || "Reservation not found.";
+        return;
+      }
+
+      out.className = "admin-note admin-ok";
+      out.innerHTML =
+        `<b>Reservation Details</b><br>` +
+        `Reservation No: ${data.reservationNo}<br>` +
+        `Guest Name: ${data.guestName}<br>` +
+        `Address: ${data.address}<br>` +
+        `Contact: ${data.contactNo}<br>` +
+        `Room Type ID: ${data.roomTypeId}<br>` +
+        `Check-in: ${data.checkIn}<br>` +
+        `Check-out: ${data.checkOut}`;
+    } catch (e) {
+      out.className = "admin-note admin-error";
+      out.textContent = "Backend not reachable. Is it running on localhost:8080?";
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ocean View Resort | Galle District</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/images/oceanlogo.png" alt="Ocean View Resort Logo" class="logo">
+      <div class="brand-title">
+        <strong>Ocean View</strong>
+        <span>Resort • Galle District</span>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="index.html#experiences">Experiences</a>
+      <a href="explore_galle.html">Explore Galle</a>
+      <a href="location.html">Location</a>
+      <a href="login.html">Sign In</a>
+    </nav>
+
+    <a class="btn primary nav-cta" href="#book">Book Now</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="kicker">Luxury stays by the Indian Ocean</div>
+      <h1>Where calm waves meet <span style="color:var(--gold2)">golden sunsets</span>.</h1>
+      <p>
+        Reserve your stay in seconds. Book oceanfront rooms, enjoy signature dining,
+        and unwind at our wellness spa — all from one seamless interface.
+      </p>
+      <div class="badges">
+        <div class="badge">Oceanfront Suites</div>
+        <div class="badge">Signature Dining</div>
+        <div class="badge">Wellness & Spa</div>
+        <div class="badge">Sunset Deck</div>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn primary" href="#book">Reserve Now</a>
+        <button class="btn" id="checkBookingBtn">Check My Booking</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WELCOME -->
+<section class="section welcome-section">
+  <div class="container welcome-grid">
+    <div class="welcome-text">
+      <div class="kicker">WELCOME TO OCEAN VIEW</div>
+      <h2>Experience coastal luxury in Galle</h2>
+      <p>
+        Inspired by the timeless beauty of Sri Lanka’s southern coast, Ocean View Resort offers a tranquil escape
+        where ocean breezes, golden sunsets, and refined hospitality come together. Just moments from the historic
+        Galle Fort, our resort blends modern comfort with the charm of coastal heritage—creating a calm and unforgettable
+        stay by the sea.
+      </p>
+    </div>
+
+    <div class="welcome-images">
+      <img src="assets/images/hotel4.jpg" alt="Ocean View Resort">
+      <img src="assets/images/hotel5.jpg" alt="Ocean View Hotel Interior">
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVER GALLE -->
+<section class="section">
+  <div class="container">
+    <div class="panel">
+      <div class="kicker">DISCOVER GALLE</div>
+      <h2>Heritage, ocean, and unforgettable sunsets</h2>
+      <p class="hint">A luxury coastal destination minutes from your room.</p>
+
+      <div class="cards">
+        <div class="card">
+          <img src="assets/images/Galle-Fort.jpg" alt="Galle Fort">
+          <div class="pad">
+            <h3 style="color:var(--gold2)">Galle Fort</h3>
+            <div class="meta">UNESCO World Heritage ramparts, boutiques, cafés, and colonial charm.</div>
+            <div style="margin-top:12px"><a class="btn" href="explore_galle.html">Explore Galle</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/images/gallecity.webp" alt="Explore Galle City">
+          <div class="pad">
+            <h3 style="color:var(--gold2)">Galle City</h3>
+            <div class="meta">Local markets, coastal roads, hidden cafés, and vibrant culture.</div>
+            <div style="margin-top:12px"><a class="btn" href="explore_galle.html">Explore Galle</a></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="assets/images/sunsetgalle.jpg" alt="Beaches and sunsets">
+          <div class="pad">
+            <h3 style="color:var(--gold2)">Beaches & Sunsets</h3>
+            <div class="meta">Golden-hour walks, ocean breeze, calm waves—perfect photo moments.</div>
+            <div style="margin-top:12px"><a class="btn" href="explore_galle.html">Explore Galle</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP (Jetwing-style) -->
+<section class="section">
+  <div class="container">
+    <div class="panel">
+      <div class="location-split">
+        <div style="flex:1;min-width:280px;">
+          <div class="kicker">OUR LOCATION</div>
+          <h2>Located on Sri Lanka’s Southern Coast</h2>
+          <p class="hint">
+            Ocean View Resort is located near the historic city of Galle,
+            surrounded by tropical beaches, heritage landmarks and beautiful sunsets.
+          </p>
+          <div style="margin-top:18px;">
+            <a class="btn primary" href="location.html">Explore Location</a>
+          </div>
+        </div>
+
+        <div class="location-map-wrap">
+          <img class="location-map" src="assets/images/lkmap.jpg" alt="Sri Lanka Map">
+          <div class="map-pin" title="Galle"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="section rooms-bg" id="rooms">
+  <div class="container">
+    <h2>Rooms & Suites</h2>
+    <p class="hint">Choose elegant accommodations designed for comfort, calm, and ocean-inspired luxury.</p>
+
+    <div class="cards">
+      <div class="card">
+        <img src="assets/images/Deluxroom.avif" alt="Deluxe Room">
+        <div class="pad">
+          <h3>Deluxe Room</h3>
+          <div class="meta">Elegant interiors • Garden view • Premium bedding</div>
+          <div style="margin-top:12px"><a class="btn" href="rooms.html#deluxe">View Room</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/images/oceansuite.webp" alt="Ocean Suite">
+        <div class="pad">
+          <h3>Ocean Suite</h3>
+          <div class="meta">Panoramic sea view • Private balcony • Sunset lounge</div>
+          <div style="margin-top:12px"><a class="btn" href="rooms.html#ocean">View Room</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/images/familyvilla.jpg" alt="Family Villa">
+        <div class="pad">
+          <h3>Family Villa</h3>
+          <div class="meta">Spacious living • Two beds • Perfect for families</div>
+          <div style="margin-top:12px"><a class="btn" href="rooms.html#family">View Room</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="section" id="experiences">
+  <div class="container">
+    <h2>Experiences</h2>
+    <p class="hint">Wellness, signature dining, and sunset moments curated for a luxury stay.</p>
+
+    <div class="cards">
+      <div class="card">
+        <img src="assets/images/wellness.jpg" alt="Wellness & Spa">
+        <div class="pad">
+          <h3>Wellness & Spa</h3>
+          <div class="meta">Signature treatments • Calm ambience • Ocean-inspired rituals</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/images/signature dining.avif" alt="Signature Dining">
+        <div class="pad">
+          <h3>Signature Dining</h3>
+          <div class="meta">Fresh seafood • Sri Lankan flavors • Luxury plating</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="assets/images/sunset deck.jpg" alt="Sunset Deck">
+        <div class="pad">
+          <h3>Sunset Deck</h3>
+          <div class="meta">Golden hour views • Ocean breeze • Evening lounge</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section" id="book">
+  <div class="container">
+    <div class="panel">
+      <div class="kicker">RESERVATION</div>
+      <h2>Reserve Your Stay</h2>
+      <p class="hint">Complete the form below to create your reservation.</p>
+
+      <div class="form">
+        <form id="reservationForm">
+          <div class="grid-2">
+            <div style="display:none">
+              <label>Reservation No</label>
+              <input name="reservationNo" placeholder="AUTO">
+            </div>
+            <div>
+              <label>Guest Name</label>
+              <input name="guestName" required>
+            </div>
+          </div>
+
+          <div>
+            <label>Address</label>
+            <input name="address" required>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Contact No</label>
+              <input name="contactNo" required placeholder="+947xxxxxxxx">
+            </div>
+            <div>
+              <label>Room Type</label>
+              <select name="roomTypeId" required>
+                <option value="">Select Room</option>
+                <option value="1">Deluxe Room</option>
+                <option value="2">Ocean View Room</option>
+                <option value="3">Family Villa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>Check In</label>
+              <input type="date" name="checkIn" required>
+            </div>
+            <div>
+              <label>Check Out</label>
+              <input type="date" name="checkOut" required>
+            </div>
+          </div>
+
+          <div id="estimateHint" class="estimate-hint"></div>
+
+          <div style="margin-top:16px">
+            <button class="btn primary" type="submit">Confirm Reservation</button>
+          </div>
+        </form>
+
+        <div id="out"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div>Ocean View Resort • Galle District • Sri Lanka</div>
+    <div class="hint">Luxury Redefined by the Sea</div>
+  </div>
+</footer>
+
+<!-- ✅ Guest Booking Modal -->
+<div id="bookingModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 style="margin:0;">Check My Booking</h3>
+      <button id="closeBookingModal" class="btn">✕</button>
+    </div>
+
+    <p class="modal-desc">
+      Enter your reservation number and contact number to view your booking dates.
+    </p>
+
+    <div class="modal-form">
+      <input id="guestResNo" class="modal-input" placeholder="Reservation No (e.g., OVR-123456)" />
+      <input id="guestContact" class="modal-input" placeholder="Contact No (e.g., 07xxxxxxxx)" />
+      <button id="submitBookingCheck" class="btn primary">Check</button>
+    </div>
+
+    <div id="bookingResult"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  initDateInputs();
+  initBookingEstimate();
+
+  const form = qs('#reservationForm');
+  const out = qs('#out');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Must be logged in
+    const currentUser = requireAuth('login.html');
+    if (!currentUser) return;
+
+    // ✅ force reservationNo empty => backend auto-generates
+    const resNoInput = form.querySelector('input[name="reservationNo"]');
+    if (resNoInput) resNoInput.value = '';
+
+    // If guest name empty, use logged-in username
+    const guestNameInput = form.querySelector('input[name="guestName"]');
+    if (guestNameInput && !guestNameInput.value.trim()) {
+      guestNameInput.value = currentUser; // your requireAuth returns username string
+    }
+
+    showLoading(out);
+
+    const r = await postForm(API + '/reservations', form);
+
+    // backend now returns reservationNo etc -> shows nice card
+    const parsed = formatResponse(r.status, r.text, 'reservation');
+    showResult(out, parsed.type, parsed.html);
+  });
+</script>
+<script>
+  // =============================
+  // Guest "Check My Booking" popup
+  // =============================
+  (function () {
+    const API_BASE = "http://localhost:8080";
+
+    const checkBtn = document.getElementById("checkBookingBtn");
+    const modal = document.getElementById("bookingModal");
+    const closeBtn = document.getElementById("closeBookingModal");
+    const submitBtn = document.getElementById("submitBookingCheck");
+
+    if (!checkBtn || !modal || !closeBtn || !submitBtn) return;
+
+    const resNoEl = document.getElementById("guestResNo");
+    const contactEl = document.getElementById("guestContact");
+    const resultEl = document.getElementById("bookingResult");
+
+    function openModal() {
+      modal.style.display = "block";
+      resultEl.innerHTML = "";
+      resNoEl.value = "";
+      contactEl.value = "";
+      resNoEl.focus();
+    }
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+
+    checkBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    submitBtn.addEventListener("click", async () => {
+      const reservationNo = (resNoEl.value || "").trim();
+      const contactNo = (contactEl.value || "").trim();
+
+      if (!reservationNo || !contactNo) {
+        resultEl.innerHTML = `
+          <div style="padding:10px 12px;border-radius:10px;background:rgba(220,53,69,.12);border:1px solid rgba(220,53,69,.25);">
+            Please enter both Reservation Number and Contact Number.
+          </div>`;
+        return;
+      }
+
+      resultEl.innerHTML = `
+        <div style="padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.10);">
+          Checking...
+        </div>`;
+
+      try {
+        const body = new URLSearchParams();
+        body.append("reservationNo", reservationNo);
+        body.append("contactNo", contactNo);
+
+        const res = await fetch(`${API_BASE}/guest/booking`, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok || !data.found) {
+          resultEl.innerHTML = `
+            <div style="padding:10px 12px;border-radius:10px;background:rgba(220,53,69,.12);border:1px solid rgba(220,53,69,.25);">
+              Reservation not found or contact number mismatch.
+            </div>`;
+          return;
+        }
+
+        resultEl.innerHTML = `
+          <div style="padding:10px 12px;border-radius:10px;background:rgba(25,135,84,.12);border:1px solid rgba(25,135,84,.25);">
+            ✅ Booking confirmed for <b>${data.guestName}</b><br/>
+            <b>Check-in:</b> ${data.checkIn}<br/>
+            <b>Check-out:</b> ${data.checkOut}<br/>
+            <span style="opacity:.8;">Reservation: ${data.reservationNo}</span>
+          </div>`;
+      } catch (err) {
+        resultEl.innerHTML = `
+          <div style="padding:10px 12px;border-radius:10px;background:rgba(220,53,69,.12);border:1px solid rgba(220,53,69,.25);">
+            Error: cannot connect to backend (is it running on localhost:8080?)
+          </div>`;
+      }
+    });
+  })();
+</script>
+</body>
+</html>

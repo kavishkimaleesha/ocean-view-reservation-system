@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Portal | Ocean View Resort</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="admin-light">
+
+<header class="admin-nav">
+  <div class="nav-inner">
+    <div class="links">
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="search_reservation.html">Reservations</a>
+      <a href="billing.html">Billing</a>
+      <a href="reservations_report.html">Reservations Report</a>
+      <a href="help.html">Help</a>
+    </div>
+    <div class="right">
+      <div class="admin-pill" id="whoPill">Hi, ...</div>
+      <button class="btn primary" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="admin-wrap">
+  <div class="admin-top">
+    <div class="admin-title">
+      <h1>Staff Dashboard</h1>
+      <div class="hint">Manage reservations, view reports, and generate bills.</div>
+    </div>
+  </div>
+
+  <div class="admin-grid">
+    <div class="admin-card">
+      <h3 style="margin:0 0 8px;">Reservations</h3>
+      <div class="hint">Search and view reservation details.</div>
+      <div style="margin-top:12px;">
+        <a class="btn primary" href="search_reservation.html">Open Reservations</a>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h3 style="margin:0 0 8px;">Billing</h3>
+      <div class="hint">Generate bill summary for any reservation.</div>
+      <div style="margin-top:12px;">
+        <a class="btn primary" href="billing.html">Open Billing</a>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h3 style="margin:0 0 8px;">Reservations Report</h3>
+      <div class="hint">View all reservations + calendar.</div>
+      <div style="margin-top:12px;">
+        <a class="btn primary" href="reservations_report.html">Open Report</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-card" style="margin-top:14px;">
+    <h3 style="margin:0 0 10px;">Quick Check</h3>
+    <div class="hint">Paste a reservation number to verify it exists.</div>
+
+    <div class="admin-form" style="margin-top:12px;">
+      <input id="qcResNo" placeholder="Reservation No (e.g., OVR-123456)">
+      <button class="btn primary" id="qcBtn">Check</button>
+      <div id="qcOut" class="admin-note" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API = "http://localhost:8080";
+
+  // ✅ FIX: Use currentUser (single auth)
+  function requireStaff() {
+    let u = null;
+    try { u = JSON.parse(localStorage.getItem("currentUser") || "null"); } catch (_) {}
+    if (!u || (u.role || "").toUpperCase() !== "STAFF") {
+      window.location.href = "staff_login.html";
+      return null;
+    }
+    document.getElementById("whoPill").textContent = `Hi, ${u.username} (STAFF)`;
+    return u;
+  }
+
+  function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "staff_login.html";
+  }
+
+  requireStaff();
+  document.getElementById("logoutBtn").addEventListener("click", logout);
+
+  document.getElementById("qcBtn").addEventListener("click", async () => {
+    const resNo = (document.getElementById("qcResNo").value || "").trim();
+    const out = document.getElementById("qcOut");
+    out.style.display = "block";
+
+    if (!resNo) {
+      out.className = "admin-note admin-error";
+      out.textContent = "Please enter a reservation number.";
+      return;
+    }
+
+    out.className = "admin-note";
+    out.textContent = "Checking...";
+
+    try {
+      const res = await fetch(`${API}/reservations/${encodeURIComponent(resNo)}`);
+      if (!res.ok) {
+        out.className = "admin-note admin-error";
+        out.textContent = "Not found.";
+        return;
+      }
+      const data = await res.json();
+      out.className = "admin-note admin-ok";
+      out.textContent = `Found: ${data.reservationNo} • ${data.guestName} • ${data.checkIn} → ${data.checkOut}`;
+    } catch (e) {
+      out.className = "admin-note admin-error";
+      out.textContent = "Backend not reachable. Is it running on localhost:8080?";
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log In | Ocean View Resort</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="login">
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/images/oceanlogo.png" alt="Ocean View Resort Logo" class="logo">
+        <div class="brand-title">
+          <strong>Ocean View</strong>
+          <span>Resort • Galle District</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="rooms.html" data-page="rooms">Rooms</a>
+        <a href="index.html#experiences" data-page="experiences">Experiences</a>
+        <a href="explore_galle.html" data-page="explore">Explore Galle</a>
+        <a href="location.html" data-page="location">Location</a>
+        <a href="login.html" data-page="login">Log In</a>
+      </nav>
+
+      <a class="btn primary nav-cta" href="index.html#book" id="bookNowBtn">Book Now</a>
+    </div>
+  </header>
+
+  <!-- PAGE HERO (keep your background image via CSS) -->
+  <div class="page-hero">
+    <div class="container">
+      <div class="kicker">GUEST ACCESS</div>
+      <h2 style="margin:0">Log In to Continue</h2>
+      <p class="hint">Please log in to access the booking panel and manage your reservation.</p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <section class="section">
+    <div class="container">
+      <div class="panel" style="max-width:880px;margin:0 auto;">
+        <div class="panel-header">
+          <h3>Log In</h3>
+          <p class="hint">Enter your username and password.</p>
+        </div>
+
+        <div class="form">
+          <form id="loginForm">
+            <div class="grid-2">
+              <div class="field">
+                <label>Username</label>
+                <input name="username" autocomplete="username" placeholder="e.g. kavishki" required />
+              </div>
+
+              <div class="field">
+                <label>Password</label>
+                <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required />
+              </div>
+            </div>
+
+            <div class="field" style="margin-top:10px;">
+              <label class="checkline">
+                <input type="checkbox" id="termsChk" required />
+                <span>I agree to the <a href="#" onclick="return false;">Terms</a> &amp; <a href="#" onclick="return false;">Privacy Policy</a>.</span>
+              </label>
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;">
+              <button class="btn primary" type="submit">Log In</button>
+              <a class="btn" href="request_access.html">Create New Account</a>
+            </div>
+
+            <div id="loginOut" style="margin-top:14px"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (staff portal link only here) -->
+  <footer class="footer">
+    <div class="container">
+      <div>Ocean View Resort • Galle District • Sri Lanka</div>
+      <div class="hint">
+        Luxury Redefined by the Sea
+        &nbsp;•&nbsp;
+        <a href="staff_login.html">Staff Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // Auto active nav (simple + reliable)
+    (function(){
+      const page = document.body.dataset.page;
+      document.querySelectorAll('.nav-links a[data-page]').forEach(a=>{
+        if(a.dataset.page === page) a.classList.add('active');
+      });
+    })();
+
+    // If already logged in:
+    (function(){
+      const u = localStorage.getItem("authUser");
+      const r = localStorage.getItem("authRole");
+      if(u && r){
+        if(r === "STAFF") window.location.href = "dashboard.html";
+        else window.location.href = "index.html#book";
+      }
+    })();
+
+    // Login submit
+    const form = document.getElementById('loginForm');
+    const out  = document.getElementById('loginOut');
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      out.innerHTML = '';
+      showLoading(out);
+
+      const res = await postForm(API + "/auth/login", form);
+      const formatted = formatResponse(res.status, res.text, "login");
+      showResult(out, formatted.type, formatted.html);
+
+      // Expect backend to return JSON {success, username, role}
+      try {
+        const data = JSON.parse(res.text);
+        if(data && data.success){
+          localStorage.setItem("authUser", data.username || form.username.value);
+          localStorage.setItem("authRole", data.role || "GUEST");
+
+          if((data.role || "GUEST") === "STAFF") window.location.href = "dashboard.html";
+          else window.location.href = "index.html#book";
+        }
+      } catch(_) {}
+    });
+
+    // Book Now on this page just takes user back to the booking section
+  </script>
+</body>
+</html>

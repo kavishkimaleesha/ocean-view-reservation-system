@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Staff | Reservations Report</title>
+
+  <link rel="stylesheet" href="styles.css"/>
+
+  <!-- FullCalendar CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
+  <style>
+    .row { display:grid; grid-template-columns: 1.2fr .8fr; gap: 14px; }
+    @media (max-width: 900px) { .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+
+<body class="admin-light">
+<header class="admin-nav">
+  <div class="nav-inner">
+    <div class="links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="search_reservation.html">Reservations</a>
+      <a href="billing.html">Billing</a>
+      <a href="reservations_report.html" class="active">Reservations Report</a>
+      <a href="help.html">Help</a>
+    </div>
+    <div class="right">
+      <div class="admin-pill" id="whoPill">Hi, ...</div>
+      <button class="btn primary" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</header>
+
+<div class="admin-wrap">
+  <div class="admin-top">
+    <div class="admin-title">
+      <h1>Reservations Report</h1>
+      <div class="hint">Staff-only view: all reservations table + booking calendar.</div>
+    </div>
+  </div>
+
+  <div class="admin-back">
+    <a class="btn" href="dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <div id="msgBox" class="admin-note">Loading reservations...</div>
+
+  <div class="row" style="margin-top:14px;">
+    <div class="admin-card">
+      <h3 style="margin:0 0 10px 0;">All Reservations</h3>
+      <input id="searchBox" placeholder="Search by Reservation No / Guest / Contact..." style="width:100%;">
+
+      <div style="overflow:auto; margin-top:12px;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Reservation No</th>
+              <th>Guest</th>
+              <th>Contact</th>
+              <th>Room Type</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:12px;">
+        <button class="btn primary" id="refreshBtn">Refresh</button>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <h3 style="margin:0 0 10px 0;">Booking Calendar</h3>
+      <div class="hint">Click an event to see reservation details.</div>
+      <div id="calendar" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const API_BASE = "http://localhost:8080";
+
+  // ✅ FIXED: use currentUser and redirect to staff_login.html
+  function requireStaff() {
+    let u = null;
+    try { u = JSON.parse(localStorage.getItem("currentUser") || "null"); } catch (_) {}
+
+    if (!u || (u.role || "").toUpperCase() !== "STAFF") {
+      window.location.href = "staff_login.html";
+      return null;
+    }
+
+    document.getElementById("whoPill").textContent = `Hi, ${u.username} (STAFF)`;
+    return u;
+  }
+
+  function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "staff_login.html";
+  }
+
+  requireStaff();
+  document.getElementById("logoutBtn").addEventListener("click", logout);
+
+  const msgBox = document.getElementById("msgBox");
+  const rowsEl = document.getElementById("rows");
+  const searchBox = document.getElementById("searchBox");
+  const refreshBtn = document.getElementById("refreshBtn");
+
+  let allReservations = [];
+  let calendar;
+
+  function setMessage(text, ok=false) {
+    msgBox.textContent = text;
+    msgBox.className = "admin-note " + (ok ? "admin-ok" : "");
+  }
+
+  function roomTypeName(roomTypeId) {
+    const map = { 1:"Deluxe Room", 2:"Ocean View Room", 3:"Family Villa" };
+    return map[roomTypeId] || ("Type #" + roomTypeId);
+  }
+
+  function renderTable(list) {
+    rowsEl.innerHTML = "";
+    if (!list.length) {
+      rowsEl.innerHTML = `<tr><td colspan="6" style="opacity:.75;">No reservations found.</td></tr>`;
+      return;
+    }
+    for (const r of list) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${r.reservationNo}</td>
+        <td>${r.guestName}</td>
+        <td>${r.contactNo}</td>
+        <td>${roomTypeName(r.roomTypeId)}</td>
+        <td>${r.checkIn}</td>
+        <td>${r.checkOut}</td>
+      `;
+      rowsEl.appendChild(tr);
+    }
+  }
+
+  function buildEvents(list) {
+    return list.map(r => ({
+      title: `${r.reservationNo} • ${r.guestName}`,
+      start: r.checkIn,
+      end: r.checkOut,
+      extendedProps: r
+    }));
+  }
+
+  function renderCalendar(list) {
+    const el = document.getElementById("calendar");
+    if (!calendar) {
+      calendar = new FullCalendar.Calendar(el, {
+        initialView: "dayGridMonth",
+        height: 620,
+        headerToolbar: {
+          left: "prev,next today",
+          center: "title",
+          right: "dayGridMonth,timeGridWeek,listWeek"
+        },
+        events: buildEvents(list),
+        eventClick: function(info) {
+          const r = info.event.extendedProps;
+          alert(
+            `Reservation: ${r.reservationNo}\n` +
+            `Guest: ${r.guestName}\n` +
+            `Contact: ${r.contactNo}\n` +
+            `Room: ${roomTypeName(r.roomTypeId)}\n` +
+            `Check-in: ${r.checkIn}\n` +
+            `Check-out: ${r.checkOut}`
+          );
+        }
+      });
+      calendar.render();
+    } else {
+      calendar.removeAllEvents();
+      calendar.addEventSource(buildEvents(list));
+    }
+  }
+
+  function applySearch() {
+    const q = (searchBox.value || "").toLowerCase().trim();
+    if (!q) { 
+      renderTable(allReservations); 
+      return; 
+    }
+
+    const filtered = allReservations.filter(r =>
+      (r.reservationNo || "").toLowerCase().includes(q) ||
+      (r.guestName || "").toLowerCase().includes(q) ||
+      (r.contactNo || "").toLowerCase().includes(q)
+    );
+
+    renderTable(filtered);
+  }
+
+  async function loadReservations() {
+    setMessage("Loading reservations...", false);
+
+    try {
+      const res = await fetch(`${API_BASE}/reservations`, {
+        method: "GET",
+        headers: { "X-Role": "STAFF" }
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data.success) {
+        setMessage("Failed to load reservations. Check backend + STAFF login.", false);
+        rowsEl.innerHTML = "";
+        renderCalendar([]);
+        return;
+      }
+
+      allReservations = data.reservations || [];
+      setMessage(`Loaded ${allReservations.length} reservations successfully.`, true);
+
+      renderTable(allReservations);
+      renderCalendar(allReservations);
+      applySearch();
+    } catch (e) {
+      setMessage("Backend not reachable. Is it running on localhost:8080?", false);
+      rowsEl.innerHTML = "";
+      renderCalendar([]);
+    }
+  }
+
+  searchBox.addEventListener("input", applySearch);
+  refreshBtn.addEventListener("click", loadReservations);
+  loadReservations();
+</script>
+
+</body>
+</html>

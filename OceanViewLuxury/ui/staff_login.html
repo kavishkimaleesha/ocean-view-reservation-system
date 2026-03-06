@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Staff Login | Ocean View Resort</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-light">
+
+<header class="admin-nav">
+  <div class="nav-inner">
+    <div class="links">
+      <a href="index.html">← Back to Website</a>
+    </div>
+    <div class="right">
+      <div class="admin-pill">STAFF PORTAL</div>
+    </div>
+  </div>
+</header>
+
+<div class="admin-wrap">
+  <div class="admin-top">
+    <div class="admin-title">
+      <h1>Staff Login</h1>
+      <div class="hint">Login to access Dashboard, Reservations, Billing & Reports.</div>
+    </div>
+  </div>
+
+  <div class="admin-card" style="max-width:720px;">
+    <form id="staffLoginForm" class="admin-form" style="grid-template-columns:1fr; gap:12px;">
+      <input name="username" placeholder="Username (e.g., admin)" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button class="btn primary" type="submit">Log In</button>
+      <div id="out" class="admin-note" style="display:none;"></div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // ✅ If already STAFF logged in, go dashboard
+  (function(){
+    const u = window.getCurrentUser?.();
+    if (u && (u.role || '').toUpperCase() === 'STAFF') {
+      window.location.href = "dashboard.html";
+    }
+  })();
+
+  const form = document.getElementById("staffLoginForm");
+  const out  = document.getElementById("out");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    out.style.display = "block";
+    out.className = "admin-note";
+    out.textContent = "Logging in...";
+
+    // staff login should hit same backend endpoint
+    const r = await postForm(API + "/auth/login", form);
+
+    let data = {};
+    try { data = JSON.parse(r.text); } catch(_) {}
+
+    if (r.status >= 400 || !(data.success || data.ok)) {
+      out.className = "admin-note admin-error";
+      out.textContent = (data.error || data.message || "Login failed.");
+      return;
+    }
+
+    const username = data.username || (data.user && data.user.username) || form.username.value;
+    const role = (data.role || (data.user && data.user.role) || "STAFF").toUpperCase();
+
+    if (role !== "STAFF") {
+      out.className = "admin-note admin-error";
+      out.textContent = "This account is not STAFF.";
+      return;
+    }
+
+    // ✅ NEW SINGLE AUTH SYSTEM
+    localStorage.setItem("currentUser", JSON.stringify({ username, role: "STAFF" }));
+
+    out.className = "admin-note admin-ok";
+    out.textContent = "Login success. Redirecting...";
+    setTimeout(() => window.location.href = "dashboard.html", 300);
+  });
+</script>
+</body>
+</html>
